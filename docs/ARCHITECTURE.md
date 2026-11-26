@@ -1,0 +1,9 @@
+# Architecture
+
+A Next.js App Router modular monolith serves the website and Slack transports. Supabase PostgreSQL is authoritative. Browser requests use server-verified Slack OIDC identity and active membership; privileged database calls remain server-side. Public tables have RLS enabled with no client grants or policies in this test foundation. Private Storage, realtime and other planned modules are not implemented.
+
+Task creation and completion use server-only database functions to check access and write the task and activity atomically. Creation also records an assignment notification in the outbox. Operation keys and payload hashes provide replay protection for the same scoped operation; Slack slash-command retry identity and concurrent behavior still need real-world verification. Version checks detect stale completion requests. Restricted and inactive access and replay cases were checked with rollback-only synthetic database tests.
+
+The gated Slack command and interaction routes validate signatures and test workspace/app identity before invoking database functions. A gated internal worker claims one outbox event with a lease, sends a Slack direct message, and records success or retry. After a successful task creation the server schedules one dispatch attempt after the response. It has bounded attempts and honors Slack rate-limit delays, but has no independent retry scheduler or stale-event reconciliation. Slack delivery is at-least-once and may duplicate after an ambiguous response; membership can change between claim and send. The Slack integration is not yet verified against Slack and must not be treated as production-ready.
+
+Supabase HTTP calls do not share a transaction. The callback-style fake adapter is a specification, not a production adapter; the actual mutations use single database RPCs. Keep service credentials server-side and derive actor identity from verified sessions or signed Slack requests.

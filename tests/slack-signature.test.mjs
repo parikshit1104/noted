@@ -1,0 +1,10 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { createHmac } from "node:crypto";
+import { verifySlackRequest } from "../src/lib/slack/verify.mjs";
+const secret = "test-secret", timestamp = "1700000000", body = "token=a&text=hello%20world";
+const signature = `v0=${createHmac("sha256", secret).update(`v0:${timestamp}:${body}`).digest("hex")}`;
+const input = { secret, timestamp, body, signature, now: 1700000000000 };
+test("accepts valid raw request and five minute boundary", () => { assert.equal(verifySlackRequest(input), true); assert.equal(verifySlackRequest({...input, now: input.now + 300000}), true); });
+test("rejects tampering, invalid signatures and missing secret", () => { for (const changes of [{body: body+"x"}, {signature: "v0="+"0".repeat(64)}, {signature: "v0=bad"}, {secret: ""}, {timestamp: "17e8"}]) assert.equal(verifySlackRequest({...input,...changes}), false); });
+test("rejects stale and future requests", () => { assert.equal(verifySlackRequest({...input, now: input.now+301000}), false); assert.equal(verifySlackRequest({...input, now: input.now-301000}), false); });

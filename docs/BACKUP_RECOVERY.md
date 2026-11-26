@@ -1,0 +1,5 @@
+# Backup and recovery
+
+Proposed only: daily encrypted database exports to company-approved independent storage; seven daily and four weekly copies, 24-hour RPO and four-hour RTO during supported hours, subject to company approval and restoration testing. Include private attachments, schema, identity mapping and an auth recovery procedure; PostgreSQL export alone does not back up Storage objects. Record last success and alert on failed export; restrict keys and access, monitor storage and practice restore into an isolated environment. Never upload company data to personal storage or run remote exports without authorization.
+
+Before release document operator, destination, encryption/key recovery, concrete export and restore commands, data validation, disaster communication and retention. Neither backups nor recovery have been implemented or tested. Free-tier automatic backups and enterprise uptime are not guaranteed; see [Supabase backups](https://supabase.com/docs/guides/platform/backups).

@@ -1,0 +1,14 @@
+node_modules/
+.next/
+.env*
+!.env.example
+.cache/
+.tmp/
+coverage/
+*.tsbuildinfo
+
+# Supabase CLI local state
+.supabase/
+supabase/.temp/
+
+__pycache__/

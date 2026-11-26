@@ -1,0 +1,7 @@
+# Slack commands
+
+Planned single command `/task`: create, assign, self, view, mine, assigned, today, overdue, blocked, pending, search, ack, start, done, block, unblock, review, reopen, edit, priority, due, reassign, comment, subtask, depends, watch, unwatch, archive, restore, batch, help. Bare `/task` opens a simple creation experience. Example: `/task assign @user "Fix payment validation" --priority high --due friday --project merchant-portal --description "Handle invalid card responses" --reviewer @reviewer`.
+
+Use deterministic tokenization, quoted arguments, verified Slack IDs and mentions, date parsing and clear errors; reject ambiguous inputs. Batch maximum 20, validate all rows and obtain explicit confirmation. A local, unconnected parser supports only `/task assign` with an explicit Slack user mention and a plain or quoted title. It rejects unsupported options; it does not verify identity, authorize users or execute actions. All other parsing and actions remain unimplemented. Support message shortcuts only on explicit user action, original links, modals, interactive cards and App Home. Never scrape conversations or expose private context. Request minimum scopes for implemented features.
+
+Verify signature on original bytes and freshness before parsing; verify team and active user mapping and authorize every task action. Respond within three seconds, persist before claiming success, respect modal trigger expiry and Retry-After. See [Slack request verification](https://docs.slack.dev/authentication/verifying-requests-from-slack/).

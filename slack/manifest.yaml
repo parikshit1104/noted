@@ -1,0 +1,31 @@
+# Test template only. Replace BOTH example.invalid URLs before use.
+# Review all settings before updating an existing Slack app; manifests can replace settings.
+display_information:
+  name: Noted Test App
+features:
+  bot_user:
+    display_name: Noted Test
+    always_online: false
+  slash_commands:
+    - command: /task
+      url: https://example.invalid/api/slack/commands
+      description: Manage tasks in Noted
+      usage_hint: assign @person task title
+      should_escape: true
+oauth_config:
+  redirect_urls:
+    - https://zbepdgjxpimvvoekkejz.supabase.co/auth/v1/callback
+  scopes:
+    bot:
+      - commands
+      - chat:write
+      - im:write
+    user:
+      - openid
+      - profile
+      - email
+settings:
+  interactivity:
+    is_enabled: true
+    request_url: https://example.invalid/api/slack/interactions
+  socket_mode_enabled: false
