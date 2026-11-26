@@ -99,3 +99,5 @@ The user confirmed a synthetic task could be created and completed in the refres
 - With explicit approval, deployed the `assign me` update to the Noted preview and moved the sandbox alias to deployment `dpl_CqD4dFjsGDTtJXpfP5QmKbMXn5qi`. Vercel reports READY. Awaiting a real Slack command test; no successful Slack task creation or delivery is claimed yet.
 
 - The user confirmed that `/task assign me Test from Slack` created a task visible in the local website and delivered a bot message in the Noted Test workspace. This validates that sandbox path; the Slack completion button, retry recovery, and broader feature set are not yet verified. The temporary Vercel protection bypass remains active for continued testing.
+
+- The first Git-triggered production deployment failed after the Next.js build because the Vercel project had no framework preset and treated the output as a static `public` directory. Added a repository-local `vercel.json` selecting the Next.js framework. This change has not been deployed or verified on Vercel. Test credentials remain scoped to preview; a successful production build alone does not configure a production environment.
