@@ -23,3 +23,8 @@ test("assign me resolves only to the signed request's actor", () => {
   assert.equal(parsed.ok, true);
   assert.equal(parsed.command.assigneeSlackId, fields.user_id);
 });
+
+test("identifies plain typed usernames so the handler can explain how to mention a member", () => {
+  const data = new URLSearchParams({ ...fields, text: "assign @otheruser Review" });
+  assert.equal(parseCommandPayload(data.toString()).error, "invalid_mention");
+});

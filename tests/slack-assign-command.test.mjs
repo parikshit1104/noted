@@ -12,3 +12,8 @@ test("rejects ambiguous mentions, unsupported options, malformed titles and limi
   }
   assert.equal(parseAssignCommand(`assign <@U123> ${"a".repeat(200)}`).ok, true);
 });
+test("accepts a Slack member ID as a fallback without accepting arbitrary display names", () => {
+  assert.equal(parseAssignCommand("assign U123ABC Review").command.assigneeSlackId, "U123ABC");
+  assert.equal(parseAssignCommand("assign @U123ABC Review").command.assigneeSlackId, "U123ABC");
+  assert.equal(parseAssignCommand("assign @user Review").ok, false);
+});

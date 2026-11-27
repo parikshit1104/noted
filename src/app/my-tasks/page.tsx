@@ -25,9 +25,14 @@ export default async function MyTasks({ searchParams }: { searchParams: Promise<
   const members = (Array.isArray(memberResult.data) ? memberResult.data : []) as { id: string; slack_user_id: string }[];
   const projects = (Array.isArray(projectResult.data) ? projectResult.data : []) as { id: string; name: string }[];
   const { status } = await searchParams;
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+  const openCount = tasks.filter(task => task.status !== "completed").length;
+  const overdueCount = tasks.filter(task => task.status !== "completed" && task.due_on && task.due_on < today).length;
+  const completedCount = tasks.filter(task => task.status === "completed").length;
   return <AppShell section="my-tasks" title="My tasks">
       <main className="task-content">
         <div className="page-heading"><div><p className="eyebrow">YOUR WORKSPACE</p><h1>My tasks</h1><p className="page-description">Keep track of the work assigned to you.</p></div></div>
+        <div className="overview-strip" aria-label="Task overview"><div><span className="overview-label">On your plate</span><strong>{openCount}</strong><small>Open tasks</small></div><div><span className="overview-label">Needs attention</span><strong>{overdueCount}</strong><small>Overdue tasks</small></div><div><span className="overview-label">Making progress</span><strong>{completedCount}</strong><small>Completed tasks</small></div></div>
         {status === "created" ? <div className="feedback success" role="status">Task created and assigned to you.</div> : null}
         {status === "assigned" ? <div className="feedback success" role="status">Task created and assigned to your teammate.</div> : null}
         {status === "unassigned" ? <div className="feedback success" role="status">Unassigned task created. You can find it in Team tasks.</div> : null}
@@ -55,7 +60,7 @@ export default async function MyTasks({ searchParams }: { searchParams: Promise<
           </form>}
           <p className="form-hint">{membersError ? "Member list unavailable; you can still assign a task to yourself." : "Members are shown by Slack ID"}</p>
         </section>
-        <TaskList today={new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date())} tasks={tasks} operationKeys={Object.fromEntries(tasks.map(task => [task.id, { complete: randomUUID(), edit: randomUUID(), transition: randomUUID() }]))} />
+        <TaskList today={today} tasks={tasks} operationKeys={Object.fromEntries(tasks.map(task => [task.id, { complete: randomUUID(), edit: randomUUID(), transition: randomUUID() }]))} />
       </main>
   </AppShell>;
 }
