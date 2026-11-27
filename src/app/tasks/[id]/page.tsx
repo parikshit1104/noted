@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Icon } from "@/components/icons";
 import { randomUUID } from "node:crypto";
 import { addComment, updateContext, reassignTask, changeBlocker } from "./actions";
 import { notFound, redirect } from "next/navigation";
@@ -35,7 +36,7 @@ export default async function TaskPage({ params, searchParams }: { params: Promi
   const blockers = (Array.isArray(blockersResult.data) ? blockersResult.data : []) as Blocker[];
   const members = (Array.isArray(membersResult.data) ? membersResult.data : []) as { id: string; slack_user_id: string }[];
   const currentAssignee = members.find(member => member.slack_user_id === task.assignee_slack_id)?.id ?? "";
-  return <AppShell section="team" title="Task details"><main className="task-content"><Link className="detail-back" href="/team">← All team tasks</Link><div className="page-heading"><p className="eyebrow">{task.project_name}</p><h1 className="detail-title">{task.title}</h1><p className="page-description">Created {date(task.created_at)}</p></div>
+  return <AppShell section="team" title="Task details"><main className="task-content"><Link className="detail-back" href="/team"><Icon name="arrow-left" /> All team tasks</Link><div className="page-heading"><p className="eyebrow">{task.project_name}</p><h1 className="detail-title">{task.title}</h1><p className="page-description">Created {date(task.created_at)}</p></div>
     {feedback === "conflict" ? <div className="feedback error" role="alert">This task changed. Review the latest details and try again.</div> : null}
     <div className="detail-grid"><section className="detail-panel" aria-labelledby="details-heading"><h2 id="details-heading">Details</h2><dl className="detail-list"><div><dt>Status</dt><dd>{task.status === "todo" ? "To do" : task.status.replaceAll("_", " ")}</dd></div><div><dt>Priority</dt><dd>{task.priority}</dd></div><div><dt>Assignee</dt><dd>{task.assignee_slack_id ?? "Unassigned"}</dd></div><div><dt>Created by</dt><dd>{task.creator_slack_id}</dd></div><div><dt>Project</dt><dd>{task.project_name}</dd></div><div><dt>Due date</dt><dd>{task.due_on ?? "No due date"}</dd></div></dl><p className="form-hint">Members are identified by their Slack IDs.</p></section>
     <section className="detail-panel" aria-labelledby="activity-heading"><h2 id="activity-heading">Activity</h2><p className="page-description">Recent changes to this task.</p>{task.activity.length ? <ol className="activity-list">{task.activity.map((item, index) => <li key={`${item.created_at}-${index}`}><span className="activity-dot" aria-hidden="true" /><div><strong>{item.actor_slack_id}</strong> {actions[item.action] ?? "updated this task"}<small>{date(item.created_at)} · {item.source}</small></div></li>)}</ol> : <p className="page-description activity-empty">No activity recorded yet.</p>}<p className="form-hint">Showing up to 100 entries · Asia/Kolkata</p></section></div>
