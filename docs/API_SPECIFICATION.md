@@ -5,3 +5,5 @@
 `POST /api/internal/dispatch` is disabled by default and requires a server-side job secret. It claims at most one eligible outbox notification, sends a Slack direct message and records the result. Successful web and Slack task creation schedule one dispatch attempt after the response when enabled. No independent retry scheduler is configured; later eligible work or manual invocation is needed for retries. Delivery can be repeated after an ambiguous failure.
 
 The website uses authenticated server actions for task creation and completion, not public task API routes. Future task endpoints must authenticate server-side, authorize active workspace and project membership, validate input, apply shared business rules, require scoped idempotency keys and versions, and return non-sensitive errors.
+
+The website's test team view invokes the server-only `list_workspace_tasks` RPC after verified membership resolution. That function checks active workspace membership and restricted-project access and returns at most 50 tasks. It exposes Slack IDs as temporary member identifiers; it is not a directory synchronization implementation.

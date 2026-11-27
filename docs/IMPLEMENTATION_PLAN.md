@@ -1,10 +1,10 @@
 # Implementation plan
 
-All features below are **planned**, not complete. Each acceptance statement requires positive and negative automated coverage plus an integration test where applicable. Phase 0 proof of concept may exercise limited slices before full implementation, but does not imply feature completion.
+The feature acceptance criteria below remain the target; several website and Slack test slices are implemented but no phase is complete. See PROGRESS.md for current capabilities and verification. Acceptance requires positive and negative coverage plus integration tests where applicable; a test slice does not establish production readiness.
 
 | Phase | Objective and dependencies | Exit criteria and verification |
 |---|---|---|
-| 0 | Feasibility; selected account/project, synthetic data, approved test Slack workspace and safe local tooling. | Demonstrate authorized Slack OIDC and denial, signed `/task assign`, one persisted mutation under duplicates, web visibility, delivered card and shared completion, unauthorized denial, failed delivery recovery and serverless build. Integration, security and failure tests required; no external verification yet. |
+| 0 | Feasibility; selected account/project, synthetic data, approved test Slack workspace and safe local tooling. | Demonstrate authorized Slack OIDC and denial, signed `/task assign`, one persisted mutation under duplicates, web visibility, delivered card and shared completion, unauthorized denial, failed delivery recovery and serverless build. Integration, security and failure tests required; Slack sign-in, one assignment and website task visibility were manually exercised in the test workspace. |
 | 1 | Foundation, local dependencies, lockfile, strict tooling and CI; follows prerequisite discovery. | Reproducible clean install; lint, types, unit tests and production build pass; no secrets; environment configuration reviewed. |
 | 2 | Identity, directory and authorization; depends on 0–1 and verified workspace identity design. | Automated allowed/denied RLS, offboarding and session tests pass; test Slack OIDC configuration confirmed. |
 | 3 | Shared task engine and audit; depends on 2. | Transaction, idempotency, concurrency, permission, cycle and activity tests pass using local database migrations. |
